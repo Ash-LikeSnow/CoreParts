@@ -393,6 +393,8 @@ namespace Scripts
                     NoTargetApproach = false, // If true approaches can begin prior to the projectile ever having had a target.
                     AltNavigation = false, // If true this will swap the default navigation algorithm from ProNav to ZeroEffort Miss.  Zero effort is more direct/precise but less cinematic 
                     IgnoreAntiSmarts = false, // If true, this projectiles targeting cannot be interfered with by anti smart EWAR effects
+                    InheritShooterSpeed = false, // If true, the speed cap is DesiredSpeed plus the speed inherited from the shooter at launch. Approach SpeedCapMulti > 1 scales only DesiredSpeed; < 1 scales both.
+                    BleedInheritedSpeed = false, // Requires InheritShooterSpeed. If true, speed lost to hard turns permanently consumes the inherited speed, down to a cap of DesiredSpeed.
                 },
                 Approaches = new [] // These approaches move forward and backward in order, once the end condition of the last one is reached it will revert to default behavior. Cost level of 4+, or 5+ if used with steering.
                 {

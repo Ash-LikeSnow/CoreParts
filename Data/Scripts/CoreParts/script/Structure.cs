@@ -1526,6 +1526,8 @@ namespace Scripts
                         [ProtoMember(24)] internal bool NoTargetApproach;
                         [ProtoMember(25)] internal bool AltNavigation;
                         [ProtoMember(26)] internal bool IgnoreAntiSmarts;
+                        [ProtoMember(27)] internal bool InheritShooterSpeed;
+                        [ProtoMember(28)] internal bool BleedInheritedSpeed;
                     }
 
                     [ProtoContract]

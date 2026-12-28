@@ -95,6 +95,7 @@ namespace Scripts
                 SyncDistanceTraveled = false, // send distance traveled. Usually not needed unless approaches use it to modify behavior
                 SyncRelativeAge = false, // send how long the projectile has been alive. Only needed if something that uses age is desyncing in your case.
                 SyncFrags = false, // send how many fragments have been generated and when the last one was. Usually not needed unless approaches use it, or if the projectile has TimedSpawns on a long interval and it can be observed that they do actually desync.
+                SyncTotalAcceleration = false, // Send how much delta V the projectile has left in position patch packets. Not usually needed unless projectiles with total acceleration are observed to desync majorly without it
             },
             Shape = new ShapeDef // Defines the collision shape of the projectile, defaults to LineShape and uses the visual Line Length if set to 0.
             {

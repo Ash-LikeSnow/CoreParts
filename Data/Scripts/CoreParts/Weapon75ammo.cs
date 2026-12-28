@@ -83,9 +83,18 @@ namespace Scripts
                 Full = false, // Use only on PD-killable (guided) projectiles that need to be replicated precisely on the client. It increases network traffic. When the projectile is fired (according to local game states), the clients don't locally spawn it, and instead, the server sends spawn packets to all clients, which spawns it exactly where the server spawned it. This also attaches a network identity to the projectile, allowing further replication, which you can control below.
                 PointDefense = false, // Only if Full is enabled. Server will inform clients of what projectiles have died by PD defense and will trigger destruction.
                 OnHitDeath = false, // Only if Full enabled. Server will inform clients when projectiles die due to them hitting something and will trigger destruction.
+                SyncApproachChanges = false, // Only if Full is enabled. Server will inform clients when projectile approach stages are modified along with their stages. Enable this if the stages do important things, and whose stage changes aren't deterministic (ex. only time alive determines stage)
                 PositionSyncInterval = 0, // Only if Full is enabled. The interval for sending the position and velocity of Full torpedoes. Use carefully, since this adds constant network traffic while the torpedo is in flight. Set to 0 to disable.
+                UseAltPositionPatch = false, // Alternate method to resolve position errors which keeps velocity continuous (no sudden jumps). Only use if theres jittering issues due to the velocity discontinuities
+                AltPatchTimeConstant = 2, // Determines how fast clients reduce the position error with the alternate method. Higher values have the error go down much faster, but is more jittery
                 PositionPatchWindow = 0, // Only if Full is enabled. When a client receives a position update and the difference is large, the client will try to reconcile the torpedo over this window. This must be lower than the position sync interval. Set to 0 to disable.
                 PositionUpdateOnRandomize = false, // Only if Full is enabled. When new random offsets are calculated by homing projectiles, sends an update with them, which will reduce overall deltas. The periodic position update itself also contains those deltas, so only use this if your projectile refreshes random positions quite often.
+                // The following are optional values that can be enabled to be sent during position patches. These NEED PositionPatchWindow greater than 0, on top of Full being enabled.
+                SyncRandomState = false, // Send random state. If your projectile has anything that has some randomization (ie. fragments, approach randomization, approach orbits, offsets (although these are synced), etc), then enable this.
+                SyncHealth = false, // send remaining projectile health. Usually not needed unless approaches use it to modify behavior
+                SyncDistanceTraveled = false, // send distance traveled. Usually not needed unless approaches use it to modify behavior
+                SyncRelativeAge = false, // send how long the projectile has been alive. Only needed if something that uses age is desyncing in your case.
+                SyncFrags = false, // send how many fragments have been generated and when the last one was. Usually not needed unless approaches use it, or if the projectile has TimedSpawns on a long interval and it can be observed that they do actually desync.
             },
             Shape = new ShapeDef // Defines the collision shape of the projectile, defaults to LineShape and uses the visual Line Length if set to 0.
             {

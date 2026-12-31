@@ -772,6 +772,9 @@ namespace Scripts
                     [ProtoMember(4)] internal int PositionSyncInterval;
                     [ProtoMember(5)] internal int PositionPatchWindow;
                     [ProtoMember(6)] internal bool PositionUpdateOnRandomize;
+                    [ProtoMember(7)] internal bool SyncApproachChanges;
+                    [ProtoMember(8)] internal bool UseAltPositionPatch;
+                    [ProtoMember(9)] internal float AltPatchTimeConstant;
                 }
 
                 [ProtoContract]

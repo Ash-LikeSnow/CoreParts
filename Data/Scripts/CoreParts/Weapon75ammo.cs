@@ -89,13 +89,6 @@ namespace Scripts
                 AltPatchTimeConstant = 2, // Determines how fast clients reduce the position error with the alternate method. Higher values have the error go down much faster, but is more jittery
                 PositionPatchWindow = 0, // Only if Full is enabled. When a client receives a position update and the difference is large, the client will try to reconcile the torpedo over this window. This must be lower than the position sync interval. Set to 0 to disable.
                 PositionUpdateOnRandomize = false, // Only if Full is enabled. When new random offsets are calculated by homing projectiles, sends an update with them, which will reduce overall deltas. The periodic position update itself also contains those deltas, so only use this if your projectile refreshes random positions quite often.
-                // The following are optional values that can be enabled to be sent during position patches. These NEED PositionPatchWindow greater than 0, on top of Full being enabled.
-                SyncRandomState = false, // Send random state. If your projectile has anything that has some randomization (ie. fragments, approach randomization, approach orbits, offsets (although these are synced), etc), then enable this.
-                SyncHealth = false, // send remaining projectile health. Usually not needed unless approaches use it to modify behavior
-                SyncDistanceTraveled = false, // send distance traveled. Usually not needed unless approaches use it to modify behavior
-                SyncRelativeAge = false, // send how long the projectile has been alive. Only needed if something that uses age is desyncing in your case.
-                SyncFrags = false, // send how many fragments have been generated and when the last one was. Usually not needed unless approaches use it, or if the projectile has TimedSpawns on a long interval and it can be observed that they do actually desync.
-                SyncTotalAcceleration = false, // Send how much delta V the projectile has left in position patch packets. Not usually needed unless projectiles with total acceleration are observed to desync majorly without it
             },
             Shape = new ShapeDef // Defines the collision shape of the projectile, defaults to LineShape and uses the visual Line Length if set to 0.
             {
